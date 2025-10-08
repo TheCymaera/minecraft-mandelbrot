@@ -1,0 +1,2 @@
+#give @s minecraft:compass[custom_data={mandelbrot_change_speed:true},item_name="Change Speed",consumable={}]
+give @s minecraft:feather[custom_data={mandelbrot_change_speed:true,has_click_interaction:true},item_name="Change Speed"]

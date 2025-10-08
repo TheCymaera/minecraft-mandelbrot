@@ -1,0 +1,6 @@
+{
+	"values": [
+		"mandelbrot:load",
+		"bitwise_utilities:load"
+	]
+}

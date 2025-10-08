@@ -1,0 +1,1 @@
+give @s minecraft:bamboo[custom_data={},item_name="Move Regular",lore=["Move Local X (WD)", "Move Local Y (AS)", "Zoom In / Out (Shift Space)"]]

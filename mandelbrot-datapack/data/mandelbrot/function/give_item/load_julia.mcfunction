@@ -1,0 +1,1 @@
+give @s minecraft:recovery_compass[custom_data={load_julia:true,has_click_interaction:true},item_name="Load Julia"]

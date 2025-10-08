@@ -1,0 +1,1 @@
+give @s minecraft:blaze_rod[custom_data={mandelbrot_exponent_tool:true},item_name="Move Exponent",lore=["Move Local V (WD)", "Move Local U (AS)", "Rotate XY → VU (Shift Space)"]]

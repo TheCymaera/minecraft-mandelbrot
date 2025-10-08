@@ -1,0 +1,8 @@
+function mandelbrot:give_item/move_regular
+function mandelbrot:give_item/move_julia
+function mandelbrot:give_item/move_exponent
+function mandelbrot:give_item/move_julia_to_exponent
+function mandelbrot:give_item/speed_controls
+function mandelbrot:give_item/load_mandelbrot
+function mandelbrot:give_item/load_julia
+function mandelbrot:give_item/load_exponential

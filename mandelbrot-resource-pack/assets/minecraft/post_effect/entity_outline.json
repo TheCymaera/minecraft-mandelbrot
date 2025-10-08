@@ -1,0 +1,109 @@
+{
+	"targets" : {
+		"final": {},
+		"state": {
+			"width": 54,
+			"height": 1,
+			"clear_color": [0.0, 0.0, 0.0, 0.0],
+			"persistent": true
+		},
+		"state_swap": {
+			"width": 54,
+			"height": 1
+		}
+	},
+	"passes": [
+		{
+			"vertex_shader": "minecraft:core/blit_screen",
+			"fragment_shader": "mandelbrot:post/update",
+			"inputs": [
+				{
+					"sampler_name": "InputControl",
+					"target": "minecraft:main"
+				},
+				{
+					"sampler_name": "State",
+					"target": "state"
+				}
+			],
+			"output": "state_swap"
+		},
+		{
+			"vertex_shader": "minecraft:core/blit_screen",
+			"fragment_shader": "minecraft:post/blit",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "state_swap"
+				}
+			],
+			"uniforms": {
+				"BlitConfig": [
+					{
+						"name": "ColorModulate",
+						"type": "vec4",
+						"value": [ 1.0, 1.0, 1.0, 1.0 ]
+					}
+				]
+			},
+			"output": "state"
+		},
+		{
+			"vertex_shader": "minecraft:post/screenquad",
+			"fragment_shader": "mandelbrot:post/render",
+			"inputs": [
+				{
+					"sampler_name": "State",
+					"target": "state"
+				},
+				{
+					"sampler_name": "InputControl",
+					"target": "minecraft:main"
+				}
+			],
+			"output": "final"
+		},
+
+		{
+			"vertex_shader": "minecraft:post/blit",
+			"fragment_shader": "minecraft:post/blit",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "final"
+				}
+			],
+			"uniforms": {
+				"BlitConfig": [
+					{
+						"name": "ColorModulate",
+						"type": "vec4",
+						"value": [ 0.0, 0.0, 0.0, 0.0 ]
+					}
+				]
+			},
+			"output": "minecraft:entity_outline"
+		},
+
+		{
+			"vertex_shader": "minecraft:post/blit",
+			"fragment_shader": "minecraft:post/blit",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "final"
+				}
+			],
+			"uniforms": {
+				"BlitConfig": [
+					{
+						"name": "ColorModulate",
+						"type": "vec4",
+						"value": [ 1.0, 1.0, 1.0, 1.0 ]
+					}
+				]
+			},
+			"output": "minecraft:main"
+		}
+	]
+}

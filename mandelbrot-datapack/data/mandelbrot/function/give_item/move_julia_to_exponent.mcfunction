@@ -1,0 +1,1 @@
+give @s minecraft:bone[custom_data={mandelbrot_julia_to_exponent_tool:true},item_name="Move Julia to Exponent",lore=["Move Local V (WD)", "Move Local U (AS)", "Rotate ZW → VU (Shift Space)"]]

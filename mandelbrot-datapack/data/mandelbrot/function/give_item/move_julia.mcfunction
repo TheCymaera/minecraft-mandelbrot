@@ -1,0 +1,1 @@
+give @s minecraft:breeze_rod[custom_data={mandelbrot_julia_tool:true},item_name="Move Julia",lore=["Move Local Z (WD)", "Move Local W (AS)", "Rotate XY → ZW (Shift Space)"]]
