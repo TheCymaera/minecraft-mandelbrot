@@ -22,11 +22,11 @@ const float ZOOM_SPEED = -2.0;
 
 const bool MOVE_ON_LOCAL_AXES = true;
 
-const bool CLAMP_ROTATION = true;
+const bool CLAMP_ROTATION = false;
 
-const Vec6 DRIFT = VEC6_ZERO;
-//const Vec6 DRIFT = Vec6(0.001, 0.001, 0.0, 0.0, 0.001, 0.001);
-//const Vec6 DRIFT = Vec6(0.001, 0.0, 0.0, 0.0, 0.0, 0.0);
+const Vec6 ANIMATE_POSITION = VEC6_ZERO;
+//const Vec6 ANIMATE_POSITION = Vec6(0.001, 0.001, 0.0, 0.0, 0.001, 0.001);
+//const Vec6 ANIMATE_POSITION = Vec6(0.001, 0.0, 0.0, 0.0, 0.0, 0.0);
 
 
 const int ITERATIONS_BASE = 100;
@@ -38,5 +38,5 @@ const float ESCAPE_RADIUS = 1.0 / .0; // Infinity
 
 void LOAD_DEFAULT(out Vec6 position, out float zoom, out Mat6 orientationMatrix) {
 	loadMandelbrot(position, zoom, orientationMatrix);
-	position = subtract(position, multiply(DRIFT, 70.0));
+	position = subtract(position, multiply(ANIMATE_POSITION, 70.0));
 }

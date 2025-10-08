@@ -122,7 +122,7 @@ void main() {
 	Vec6 scaledVelocity = multiply(velocity, deltaTime / zoomLevel);
 	position = add(position, scaledVelocity);
 
-	position = add(position, multiply(DRIFT, deltaTime));
+	position = add(position, multiply(ANIMATE_POSITION, deltaTime));
 
 	// Apply rotation
 	bool currentFragIsRotation = isCurrentFrag(PERSIST_ORIENTATION_MATRIX);
