@@ -1,4 +1,4 @@
-#version 400
+#version 330
 precision highp float;
 
 in vec2 texCoord;

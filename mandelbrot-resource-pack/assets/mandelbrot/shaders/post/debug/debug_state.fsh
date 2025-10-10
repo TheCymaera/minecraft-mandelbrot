@@ -1,4 +1,5 @@
-#version 400
+#version 330
+precision highp float;
 
 uniform sampler2D InSampler;
 uniform sampler2D StateSampler;
@@ -13,14 +14,6 @@ out vec4 fragColor;
 #moj_import <mandelbrot:persistence_layout.glsl>
 
 // config
-int trackItemsCount = textureSize(StateSampler, 0).x;
-
-int trackDirection = 1;
-vec2 trackMin = vec2(0.005, 1.0 - 30.0 / ScreenSize.y);
-vec2 trackMax = vec2(0.995, trackMin.y + 20.0 / ScreenSize.y);
-
-float separatorLength = 0.003;
-
 vec4 getCellColor(int index) {
 	return texelFetch(StateSampler, ivec2(index, 0), 0);
 }
@@ -34,6 +27,16 @@ vec4 getSeparatorColor(int index) {
 
 // main
 void main() {
+	// config
+	int trackItemsCount = textureSize(StateSampler, 0).x;
+
+	int trackDirection = 1;
+	vec2 trackMin = vec2(0.005, 1.0 - 30.0 / ScreenSize.y);
+	vec2 trackMax = vec2(0.995, trackMin.y + 20.0 / ScreenSize.y);
+
+	float separatorLength = 0.003;
+
+
 	if (texCoord.x < trackMin.x || texCoord.x > trackMax.x ||
 		texCoord.y < trackMin.y || texCoord.y > trackMax.y) {
 		fragColor = texture(InSampler, texCoord);

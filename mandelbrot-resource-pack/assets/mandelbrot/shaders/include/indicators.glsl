@@ -6,10 +6,10 @@ vec4 blendOver(vec4 under, vec4 over) {
 }
 
 void renderIndicator(vec2 z, vec2 c, float indicatorSize, vec4 color) {
-	float distance = length(z - c);
+	float distanceTo = length(z - c);
 	float threshold = indicatorSize;
-	
-	if (distance < threshold) {
+
+	if (distanceTo < threshold) {
 		fragColor = blendOver(fragColor, color);
 	}
 }

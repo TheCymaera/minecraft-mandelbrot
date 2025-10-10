@@ -30,7 +30,7 @@ Vec6 multiply(Vec6 v, float s) {
 	return Vec6(v.x * s, v.y * s, v.z * s, v.w * s, v.v * s, v.u * s);
 }
 
-Vec6 mix(Vec6 a, Vec6 b, float t) {
+Vec6 vec6Mix(Vec6 a, Vec6 b, float t) {
 	return Vec6(
 		mix(a.x, b.x, t),
 		mix(a.y, b.y, t),
@@ -41,12 +41,12 @@ Vec6 mix(Vec6 a, Vec6 b, float t) {
 	);
 }
 
-float length(Vec6 v) {
+float vec6Length(Vec6 v) {
 	return sqrt(v.x*v.x + v.y*v.y + v.z*v.z + v.w*v.w + v.v*v.v + v.u*v.u);
 }
 
-Vec6 normalize(Vec6 v) {
-	float len = length(v);
+Vec6 vec6Normalize(Vec6 v) {
+	float len = vec6Length(v);
 	if (len > 0.0) return multiply(v, 1.0 / len);
 	return v;
 }
@@ -92,18 +92,18 @@ Vec6 vec6FromIndex(int index) {
 }
 
 Vec6 snapToCardinalDirection(Vec6 vec, float threshold) {
-	if (vec.x > 1 - threshold) return VEC6_X;
-	if (vec.x < -1 + threshold) return VEC6_NEG_X;
-	if (vec.y > 1 - threshold) return VEC6_Y;
-	if (vec.y < -1 + threshold) return VEC6_NEG_Y;
-	if (vec.z > 1 - threshold) return VEC6_Z;
-	if (vec.z < -1 + threshold) return VEC6_NEG_Z;
-	if (vec.w > 1 - threshold) return VEC6_W;
-	if (vec.w < -1 + threshold) return VEC6_NEG_W;
-	if (vec.v > 1 - threshold) return VEC6_V;
-	if (vec.v < -1 + threshold) return VEC6_NEG_V;
-	if (vec.u > 1 - threshold) return VEC6_U;
-	if (vec.u < -1 + threshold) return VEC6_NEG_U;
+	if (vec.x > 1.0 - threshold) return VEC6_X;
+	if (vec.x < -1.0 + threshold) return VEC6_NEG_X;
+	if (vec.y > 1.0 - threshold) return VEC6_Y;
+	if (vec.y < -1.0 + threshold) return VEC6_NEG_Y;
+	if (vec.z > 1.0 - threshold) return VEC6_Z;
+	if (vec.z < -1.0 + threshold) return VEC6_NEG_Z;
+	if (vec.w > 1.0 - threshold) return VEC6_W;
+	if (vec.w < -1.0 + threshold) return VEC6_NEG_W;
+	if (vec.v > 1.0 - threshold) return VEC6_V;
+	if (vec.v < -1.0 + threshold) return VEC6_NEG_V;
+	if (vec.u > 1.0 - threshold) return VEC6_U;
+	if (vec.u < -1.0 + threshold) return VEC6_NEG_U;
 	return vec;
 }
 

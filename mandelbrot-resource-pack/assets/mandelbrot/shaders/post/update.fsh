@@ -1,4 +1,5 @@
-#version 400
+#version 330
+precision highp float;
 
 uniform sampler2D InputControlSampler;
 uniform sampler2D StateSampler;
@@ -92,13 +93,11 @@ void main() {
 	// Calculate target velocity
 	InputMode inputMode = getInputMode();
 
-	Vec6 horizontalAxis = MOVE_ON_LOCAL_AXES ? 
-		mat6MultiplyVec6(orientationMatrix, inputMode.horizontalAxis) : 
-		inputMode.horizontalAxis;
+	Vec6 horizontalAxis = inputMode.horizontalAxis;
+	if (MOVE_ON_LOCAL_AXES) horizontalAxis = mat6MultiplyVec6(orientationMatrix, inputMode.horizontalAxis);
 	
-	Vec6 verticalAxis = MOVE_ON_LOCAL_AXES ? 
-		mat6MultiplyVec6(orientationMatrix, inputMode.verticalAxis) : 
-		inputMode.verticalAxis;
+	Vec6 verticalAxis = inputMode.verticalAxis;
+	if (MOVE_ON_LOCAL_AXES) verticalAxis = mat6MultiplyVec6(orientationMatrix, inputMode.verticalAxis);
 
 	Vec6 targetVelocity = add(multiply(horizontalAxis, moveDirection.x), multiply(verticalAxis, moveDirection.y));
 	targetVelocity = snapToCardinalDirection(targetVelocity);
@@ -111,7 +110,7 @@ void main() {
 	float velocityLerpFactor = expLerp(inputMode.velocityLerp / SPRING_SCALE / speedScale, deltaTime);
 	float rotationVelocityLerpFactor = expLerp(inputMode.rotationalVelocityLerp / SPRING_SCALE / speedScale, deltaTime);
 	
-	velocity = mix(velocity, targetVelocity, velocityLerpFactor);
+	velocity = vec6Mix(velocity, targetVelocity, velocityLerpFactor);
 	zoomVelocity = mix(zoomVelocity, targetZoomVelocity, velocityLerpFactor);
 	rotationVelocity = mix(rotationVelocity, targetRotationVelocity, rotationVelocityLerpFactor);
 
@@ -157,9 +156,9 @@ void main() {
 
 	// Zero velocities
 	const float margin = 0.01;
-	if (length(velocity) < margin && targetVelocity == VEC6_ZERO) velocity = VEC6_ZERO;
-	if (abs(zoomVelocity) < margin && targetZoomVelocity == 0) zoomVelocity = 0;
-	if (abs(rotationVelocity) < margin && targetRotationVelocity == 0) rotationVelocity = 0;
+	if (vec6Length(velocity) < margin && targetVelocity == VEC6_ZERO) velocity = VEC6_ZERO;
+	if (abs(zoomVelocity) < margin && targetZoomVelocity == 0.0) zoomVelocity = 0.0;
+	if (abs(rotationVelocity) < margin && targetRotationVelocity == 0.0) rotationVelocity = 0.0;
 
 	// Save values
 	fragColor = texelFetch(StateSampler, ivec2(gl_FragCoord.xy), 0);
